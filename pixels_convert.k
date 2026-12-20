@@ -1,7 +1,7 @@
 namespace pixels_convert;
 
 import std;
-import .internal.core;
+import .internal.pixels_convert_core;
 
 struct ColorInput {
     r:            i64 = 0,
@@ -30,13 +30,13 @@ fn convert_space(req: ColorInput&) -> ColorOutput {
         return ColorOutput { ok: false, rc: 1, .. };
     }
     if req.target_space == 0 {
-        let y = core::rgb_to_gray(req.r, req.g, req.b);
+        let y = pixels_convert_core::rgb_to_gray(req.r, req.g, req.b);
         return ColorOutput { ok: true, rc: 0, c0: y, c1: y, c2: y };
     }
     if req.target_space == 1 {
-        let y = core::rgb_to_gray(req.r, req.g, req.b);
-        let cb = core::rgb_to_cb(req.r, req.g, req.b);
-        let cr = core::rgb_to_cr(req.r, req.g, req.b);
+        let y = pixels_convert_core::rgb_to_gray(req.r, req.g, req.b);
+        let cb = pixels_convert_core::rgb_to_cb(req.r, req.g, req.b);
+        let cr = pixels_convert_core::rgb_to_cr(req.r, req.g, req.b);
         return ColorOutput { ok: true, rc: 0, c0: y, c1: cb, c2: cr };
     }
     if req.target_space == 2 {
