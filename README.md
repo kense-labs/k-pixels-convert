@@ -1,6 +1,6 @@
 # k-pixels-convert
 
-K1424 · 颜色空间转换 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1424 · 颜色空间转换 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K 像素颜色空间转换器，支持 RGB->Gray(BT.601)、RGB->YCbCr 与 RGB->HSV 定点转换，强制 0..255 通道边界检查。
 
@@ -11,7 +11,7 @@ K1424 · 颜色空间转换 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import pixels_convert;`：
 
 ```sh
-k add kense-labs/k-pixels-convert --version "^0.1.0"
+k add kense-labs/k-pixels-convert --version "^0.1.1"
 k lock
 k audit
 ```
