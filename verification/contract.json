@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 像素颜色空间转换器，支持 RGB->Gray(BT.601)、RGB->YCbCr 与 RGB->HSV 定点转换，强制 0..255 通道边界检查。",
+  "domain": "目标空间模式(0..3)与 RGB 通道合法/越界组合共 32 组转换验证。",
+  "mutant": [
+    "    if req.r < 0 || req.r > 255 || req.g < 0 || req.g > 255 || req.b < 0 || req.b > 255 {",
+    "    if req.r < 0 || req.r > 300 || req.g < 0 || req.g > 255 || req.b < 0 || req.b > 255 {"
+  ]
+}
