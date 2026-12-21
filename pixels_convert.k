@@ -18,14 +18,14 @@ struct ColorOutput {
     c2: i64  = 0,
 }
 
-fn convert_diagnostic(rc: i64) -> const u8[:] {
+inline fn convert_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "channel_out_of_range"; }
     if rc == 2 { return "unsupported_color_space"; }
     return "unknown_error";
 }
 
-fn convert_space(req: ColorInput&) -> ColorOutput {
+inline fn convert_space(req: ColorInput&) -> ColorOutput {
     if req.r < 0 || req.r > 255 || req.g < 0 || req.g > 255 || req.b < 0 || req.b > 255 {
         return ColorOutput { ok: false, rc: 1, .. };
     }
